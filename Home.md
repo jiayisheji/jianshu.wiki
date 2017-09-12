@@ -1,3 +1,5 @@
+# 仿简书 nodejs+express+mongodb+vue2+angular4+爬虫
+
 > 不爱折腾程序员不是一个好程序员。
 
 一直在折腾小项目，这次下一盘大棋，折腾一个相对我之前的大项目。挑选了很多目标，最后选择仿[简书](http://www.jianshu.com)。
@@ -6,7 +8,9 @@
 
 这里是项目地址：[点我查看](https://github.com/jiayisheji/jianshu)
 
-这里记录项目总结。
+> 本人才疏学浅，还不是全栈开发者，正在朝这个方向努力爬行。若有错误观点，请及时纠正。
+
+## 记录项目总结。
 
 ### 项目启动
 - [01 项目需求分析与迭代计划](https://github.com/jiayisheji/jianshu/wiki/01-%E9%A1%B9%E7%9B%AE%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E8%BF%AD%E4%BB%A3%E8%AE%A1%E5%88%92)
