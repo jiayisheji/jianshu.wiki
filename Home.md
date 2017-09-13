@@ -23,6 +23,8 @@
 ### 第一个里程碑
 - [10 注册登陆找回密码效果图](https://github.com/jiayisheji/jianshu/wiki/10-%E6%B3%A8%E5%86%8C%E7%99%BB%E9%99%86%E6%89%BE%E5%9B%9E%E5%AF%86%E7%A0%81%E6%95%88%E6%9E%9C%E5%9B%BE)
 
+项目代码：[第一个里程碑](https://github.com/jiayisheji/jianshu/tree/sprint1)
+
 ### 第二个里程碑
 
 ### 第三个里程碑
