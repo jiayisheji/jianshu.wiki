@@ -11,11 +11,15 @@
 > 本人才疏学浅，还不是全栈开发者，正在朝这个方向努力爬行。若有错误观点，请及时纠正。
 
 ## 记录项目总结。
+每个阶段都打包记录于此：[阶段成果](https://github.com/jiayisheji/jianshu/releases)
 
 ### 项目启动
 - [01 项目需求分析与迭代计划](https://github.com/jiayisheji/jianshu/wiki/01-%E9%A1%B9%E7%9B%AE%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E8%BF%AD%E4%BB%A3%E8%AE%A1%E5%88%92)
 - [02 环境搭建之技术栈](https://github.com/jiayisheji/jianshu/wiki/02-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B9%8B%E6%8A%80%E6%9C%AF%E6%A0%88)
 - [03 环境搭建之服务端](https://github.com/jiayisheji/jianshu/wiki/03-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B9%8B%E6%9C%8D%E5%8A%A1%E7%AB%AF)
+
+项目代码：[项目初始化](https://github.com/jiayisheji/jianshu/tree/sprint0)
+
 ### 第一个里程碑
 - [10 注册登陆找回密码效果图](https://github.com/jiayisheji/jianshu/wiki/10-%E6%B3%A8%E5%86%8C%E7%99%BB%E9%99%86%E6%89%BE%E5%9B%9E%E5%AF%86%E7%A0%81%E6%95%88%E6%9E%9C%E5%9B%BE)
 
