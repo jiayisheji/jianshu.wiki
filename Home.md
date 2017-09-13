@@ -17,6 +17,7 @@
 - [02 环境搭建之技术栈](https://github.com/jiayisheji/jianshu/wiki/02-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B9%8B%E6%8A%80%E6%9C%AF%E6%A0%88)
 - [03 环境搭建之服务端](https://github.com/jiayisheji/jianshu/wiki/03-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B9%8B%E6%9C%8D%E5%8A%A1%E7%AB%AF)
 ### 第一个里程碑
+- [10 注册登陆找回密码效果图](https://github.com/jiayisheji/jianshu/wiki/10-%E6%B3%A8%E5%86%8C%E7%99%BB%E9%99%86%E6%89%BE%E5%9B%9E%E5%AF%86%E7%A0%81%E6%95%88%E6%9E%9C%E5%9B%BE)
 
 ### 第二个里程碑
 
