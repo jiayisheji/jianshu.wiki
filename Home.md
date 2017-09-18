@@ -17,6 +17,7 @@
 - [01 项目需求分析与迭代计划](https://github.com/jiayisheji/jianshu/wiki/01-%E9%A1%B9%E7%9B%AE%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E8%BF%AD%E4%BB%A3%E8%AE%A1%E5%88%92)
 - [02 环境搭建之技术栈](https://github.com/jiayisheji/jianshu/wiki/02-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B9%8B%E6%8A%80%E6%9C%AF%E6%A0%88)
 - [03 环境搭建之服务端](https://github.com/jiayisheji/jianshu/wiki/03-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B9%8B%E6%9C%8D%E5%8A%A1%E7%AB%AF)
+- [04 环境搭建之文件生成器](https://github.com/jiayisheji/jianshu/wiki/04-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B9%8B%E6%96%87%E4%BB%B6%E7%94%9F%E6%88%90%E5%99%A8)
 
 项目代码：[项目初始化](https://github.com/jiayisheji/jianshu/tree/sprint0)
 
