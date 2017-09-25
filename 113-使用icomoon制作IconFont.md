@@ -10,3 +10,16 @@ AI中绘制好的图形另存为SVG，PS cc也可以导出svg，不过没有AI�
 
 ![](https://user-images.githubusercontent.com/6111778/30793052-be18d9a0-a1f1-11e7-8408-9d41034bf1c8.png)
 
+1. 打开谷歌的开发者工具，最右边的三个点 => More Tools => Search，这样就打开了搜索面板，这个搜索很强大的，你在里面输入内容回车，只要当前页面里面有的，html，css，js关键字，都会被搜索出来。
+2. 输入关键字，`iconfont` (因为简书使用的是[iconfont](http://www.iconfont.cn/))
+3. 会显示对应的内容，图标字体是css引入的，那么直接选合适的css文件，点击文件内容，(注意：点击文件名会收起）会在Sources面板自动打开该文件，因为文件是压缩的，点文件左下角的括号，就可以展开了。
+4. 就可以看到以下代码了：
+```css
+@font-face {
+    font-family: iconfont;
+    src: url(//cdn2.jianshu.io/assets/fonts/web/iconfont-15631c85e8dc5addfa0c9728d3ce2088.eot);
+    src: url(//cdn2.jianshu.io/assets/fonts/web/iconfont-15631c85e8dc5addfa0c9728d3ce2088.eot) format("embedded-opentype"),url(//cdn2.jianshu.io/assets/fonts/web/iconfont-c3edb33d1d8968f8162506a1d3627992.woff) format("woff"),url(//cdn2.jianshu.io/assets/fonts/web/iconfont-a61e7efa02f0bc07c77e02ae47781de7.ttf) format("truetype"),url(//cdn2.jianshu.io/assets/fonts/web/iconfont-3ba99e75b9a156132cf7901140f24eb3.svg) format("svg")
+}
+
+```
+我们只需要获取`//cdn2.jianshu.io/assets/fonts/web/iconfont-3ba99e75b9a156132cf7901140f24eb3.svg`在浏览器打开即可，浏览器会自动下载该文件，你可以存在任意位置，方便我们接下来使用就行。
