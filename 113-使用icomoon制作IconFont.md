@@ -6,7 +6,8 @@ IconFont，叫图标字体，字体我们都知道，对应的文字。为什么
 这里引入[字体图标制作详解](http://mux.alimama.com/posts/1025)，这是阿里妈妈MUX出品，他们同时制作一个开源[iconfont](http://www.iconfont.cn/)制作转换工具社区，里面有很多人在里面添砖加瓦，有一个庞大的图标库，非常赞。今天的主角是[icomoon](https://icomoon.io/)，只从我知道它的存在了，就一种用它。
 
 ## 获取svg
-AI中绘制好的图形另存为SVG，PS cc也可以导出svg，不过没有AI好。这是自己制作图标，我们现在已经有简书这个网站了，改怎么获取svg了，就不用自己去找图标了。
+AI中绘制好的图形另存为SVG，PS cc也可以导出svg，不过没有AI好，这是自己制作图标。
+我们现在已经有简书这个网站了，该怎么获取svg了，就不用自己去找图标了。
 
 ![](https://user-images.githubusercontent.com/6111778/30793052-be18d9a0-a1f1-11e7-8408-9d41034bf1c8.png)
 
