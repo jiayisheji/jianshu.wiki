@@ -22,4 +22,9 @@ AI中绘制好的图形另存为SVG，PS cc也可以导出svg，不过没有AI�
 }
 
 ```
-我们只需要获取`//cdn2.jianshu.io/assets/fonts/web/iconfont-3ba99e75b9a156132cf7901140f24eb3.svg`在浏览器打开即可，浏览器会自动下载该文件，你可以存在任意位置，方便我们接下来使用就行。
+我们只需要获取`//cdn2.jianshu.io/assets/fonts/web/iconfont-3ba99e75b9a156132cf7901140f24eb3.svg`在浏览器打开，你会看到一片空白，不要怀疑人生，直接`ctrl+s`,另存为到桌面即可，浏览器会自动下载该文件，你也可以存在任意位置，只要方便我们接下来使用就行。
+
+## 使用icomoon
+打开[icomoon](https://icomoon.io/)官网，外国网站，访问速度还不错，打开很快，如果你英文好，就看看页面里面的内容说的啥，英文不好的跳过了，直接点击右上角的【IcoMoon APP】那个紫色的按钮，就会进到这个[页面](https://icomoon.io/app/#/select)。
+
+
