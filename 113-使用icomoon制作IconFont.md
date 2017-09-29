@@ -52,6 +52,45 @@ AI中绘制好的图形另存为SVG，PS cc也可以导出svg，不过没有AI�
 
 一共选了127个图标。
 
+接下来就要选择生成的格式了，左边是生成svg和png，向下兼容，不支持svg的就用png代替，右边的是生成字体文件的
+![image](https://user-images.githubusercontent.com/6111778/31001472-895bdfb4-a516-11e7-832b-a8b52b095379.png)
+
+它们各有不同，有优势也有劣势，字体有字体局限，只能使用text相关的属性，svg改变样式就麻烦了，自己掂量吧。这里选字体。
+
+点击右边，两边点击进去都是一样的，都是字体相关的属性修改，比如命名，这个是class使用的。
+
+![image](https://user-images.githubusercontent.com/6111778/31001533-14e853aa-a517-11e7-9132-e338b5084447.png)
+
+这里拿github图标来举例：
+
+点击`Get Code` 就可以在弹窗里面看到怎么使用字体图标了。
+
+![image](https://user-images.githubusercontent.com/6111778/31001606-bd947a4c-a517-11e7-8429-0409b28f6454.png)
+
+如果觉得这些class的命名，你都看的爽，就直接下一步了，`Download`按钮下载了。它会给你一个对应的压缩包。
+
+打开压缩包：
+
+![image](https://user-images.githubusercontent.com/6111778/31001670-272914c2-a518-11e7-8066-710651fa8bfe.png)
+
+
+```
+style.css  生成好的css 不要我去改一行代码 **注意** 去看一下里面，如果某个字体图标`color`属性，最好去掉，不然会影响显示。保持一致。
+selection.json 一个map映射，没多大价值
+Read Me.txt   说明文件
+demo.html    演示文件 可以直接打开看，就知道对应图标是哪个class
+fonts    生成的四种font文件
+demo-files  演示依赖
+```
+
+我们需要`style.css`和`fonts`即可，把他放入我们项目里面，怕文件冲突，我把`style.css`改成`icon.css`。
+
+## 结语：
+我们选用它，而不选用阿里妈妈字体图标库，我不知道阿里妈妈字体图标库现在有木有更改，我用的时候，如果给新项目添加一个图标特别麻烦，只从有人给我介绍了`icomoon`，我就一直用它，工具选自己顺手的，才能提高效率。
+
+
+
+
 
 
 
