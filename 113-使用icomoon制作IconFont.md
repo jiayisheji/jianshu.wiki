@@ -28,4 +28,30 @@ AI中绘制好的图形另存为SVG，PS cc也可以导出svg，不过没有AI�
 ## 使用icomoon
 打开[icomoon](https://icomoon.io/)官网，外国网站，访问速度还不错，打开很快，如果你英文好，就看看页面里面的内容说的啥，英文不好的跳过了，直接点击右上角的【IcoMoon APP】那个紫色的按钮，就会进到这个[页面](https://icomoon.io/app/#/select)。
 
+> ps：icomoon这个网站还是angular1.3.6做的。
+
+选择`Import Icons`紫色的按钮，选择我们在简书下载的那个svg文件，
+![image](https://user-images.githubusercontent.com/6111778/31001145-2cd4e9f4-a514-11e7-8cdd-3c255d4b8fbf.png)
+
+> The glyphs in your SVG font were loaded.Use this font's metrics and metadata when exporting fonts?
+ 英文不好的我：您的SVG字体中的字形已加载。导出字体时，请使用此字体的指标和元数据？
+
+直接`yes`就好。
+
+![image](https://user-images.githubusercontent.com/6111778/31001188-94b6d76c-a514-11e7-8d06-de2185f5db88.png)
+
+全部加载进了来了，为了以后做第三方登录认证，我搞了github图标进来，怎么操作，页面往下拉，找到github的logo，不要说不认识哦。
+
+![image](https://user-images.githubusercontent.com/6111778/31001263-172ae580-a515-11e7-8669-156a5be34cd4.png)
+
+最上面选择它，把图标移到最顶层
+
+然后切换到选中按钮，把需要全部勾上，那个打印机就不需要了。
+
+![image](https://user-images.githubusercontent.com/6111778/31001446-45ad2c14-a516-11e7-8c21-add76f2beafb.png)
+
+一共选了127个图标。
+
+
+
 
