@@ -116,11 +116,192 @@ toast
       toast-item.component.html 消息块组件html
 ```
 
+### 搭建文件
+书写简单代码让对应的文件都串联起来，不会出现Error问题。我们就可以继续。。。
+
+index.ts
+```ts
+export * from './toast.module';
+export * from './toast.service';
+```
+模块需要导入到`core`里，服务需要给其他组件依赖注入使用。
+
+toast.ts
+```
+export interface Toast {
+}
+```
+我们暂时也不知道需要什么类型接口，后面在完善。
 
 
+在配置模块之前，先看模块配置说明：
+```ts
+export interface NgModule {
+    /**
+     * Defines the set of injectable objects that are available in the injector
+     * of this module.
+     *
+     * ## Simple Example
+     *
+     * Here is an example of a class that can be injected:
+     *
+     * ```
+     * class Greeter {
+     *    greet(name:string) {
+     *      return 'Hello ' + name + '!';
+     *    }
+     * }
+     *
+     * @NgModule({
+     *   providers: [
+     *     Greeter
+     *   ]
+     * })
+     * class HelloWorld {
+     *   greeter:Greeter;
+     *
+     *   constructor(greeter:Greeter) {
+     *     this.greeter = greeter;
+     *   }
+     * }
+     * ```
+     * providers: 这个选项是一个数组,需要我们列出我们这个模块的一些需要共用的服务,才可以在这个模块的各个组件中通过依赖注入使用.
+     */
+    providers?: Provider[];
+    /**
+     * Specifies a list of directives/pipes that belong to this module.
+     *
+     * ### Example
+     *
+     * ```javascript
+     * @NgModule({
+     *   declarations: [NgFor]
+     * })
+     * class CommonModule {
+     * }
+     * ```
+     * declarations: 数组类型的选项, 用来声明属于这个模块的指令,管道等等.才可以在这个模块中使用它们.
+     */
+    declarations?: Array<Type<any> | any[]>;
+    /**
+     * Specifies a list of modules whose exported directives/pipes
+     * should be available to templates in this module.
+     * This can also contain {@link ModuleWithProviders}.
+     *
+     * ### Example
+     *
+     * ```javascript
+     * @NgModule({
+     *   imports: [CommonModule]
+     * })
+     * class MainModule {
+     * }
+     * ```
+     * imports: 数组类型的选项,我们的模块需要依赖的一些其他的模块,就可以直接使用别的模块提供的一些指令,组件等等
+     */
+    imports?: Array<Type<any> | ModuleWithProviders | any[]>;
+    /**
+     * Specifies a list of directives/pipes/modules that can be used within the template
+     * of any component that is part of an Angular module
+     * that imports this Angular module.
+     *
+     * ### Example
+     *
+     * ```javascript
+     * @NgModule({
+     *   exports: [NgFor]
+     * })
+     * class CommonModule {
+     * }
+     * ```
+     * exports: 数组类型的选项,我们这个模块需要导出的一些组件,指令,模块等;把自己共享给别人使用 
+     */
+    exports?: Array<Type<any> | any[]>;
+    /**
+     * Specifies a list of components that should be compiled when this module is defined.
+     * For each component listed here, Angular will create a {@link ComponentFactory}
+     * and store it in the {@link ComponentFactoryResolver}.
+     * entryComponents: 数组类型的选项,指定一系列的组件,这些组件将会在这个模块定义的时候进行编译
+     * Angular会为每一个组件创建一个ComponentFactory然后把它存储在ComponentFactoryResolver
+     */
+    entryComponents?: Array<Type<any> | any[]>;
+    /**
+     * Defines the components that should be bootstrapped when
+     * this module is bootstrapped. The components listed here
+     * will automatically be added to `entryComponents`.
+     * bootstrap: 数组类型选项, 指定了这个模块启动的时候应该启动的组件.当然这些组件会被自动的加入到entryComponents中去
+     */
+    bootstrap?: Array<Type<any> | any[]>;
+    /**
+     * Elements and properties that are not Angular components nor directives have to be declared in
+     * the schema.
+     *
+     * Available schemas:
+     * - `NO_ERRORS_SCHEMA`: any elements and properties are allowed,
+     * - `CUSTOM_ELEMENTS_SCHEMA`: any custom elements (tag name has "-") with any properties are
+     *   allowed.
+     *
+     * @security When using one of `NO_ERRORS_SCHEMA` or `CUSTOM_ELEMENTS_SCHEMA` we're trusting that
+     * allowed elements (and its properties) securely escape inputs.
+     * schemas: 不属于Angular的组件或者指令的元素或者属性都需要在这里进行声明.
+     */
+    schemas?: Array<SchemaMetadata | any[]>;
+    /**
+     * An opaque ID for this module, e.g. a name or a path. Used to identify modules in
+     * `getModuleFactory`. If left `undefined`, the `NgModule` will not be registered with
+     * `getModuleFactory`.
+     * id: 字符串类型的选项,模块的隐藏ID,它可以是一个名字或者一个路径;用来在getModuleFactory区别模块,如果这个属性是undefined，那么
+     * 这个模块将不会被注册.
+     */
+    id?: string;
+}
+```
+toast.module.ts
+```
+@NgModule({
+  imports: [
+    CommonModule
+  ],
+  declarations: [
+    ToastComponent,
+    ToastItemComponent
+  ],
+  providers: [
+    ToastService
+  ],
+  entryComponents: [
+    ToastComponent,
+    ToastItemComponent
+  ],
+  exports: [
+    ToastComponent,
+    ToastItemComponent
+  ]
+})
+```
+`CommonModule`是包含所有基本Angular指令的模块，其他导入导组件出这里就不解释了。上面有Angular提供解释。
 
+其他页面就写很简单了，例如toast-item组件，只需要在初始化，打印'app-toast-item'即可。
+```ts
+import { Component, OnInit } from '@angular/core';
 
+@Component({
+  selector: 'app-toast-item',
+  templateUrl: './toast-item.component.html',
+  styleUrls: ['./toast-item.component.css']
+})
+export class ToastItemComponent implements OnInit {
 
+  constructor() { }
 
+  ngOnInit() {
+    console.log('app-toast-item')
+  }
+
+}
+
+```
+页面跑起来，跑起来没有问题才能继续。
+> 这里说个**重点**: 一般模块只需要用`exports`导出组件，模块，管道等即可，但是这种独立模块需要加上`entryComponents`,不然就会报错，说你用的这个组件不是一个元素。
 
 
