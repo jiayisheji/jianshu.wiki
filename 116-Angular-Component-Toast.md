@@ -304,4 +304,144 @@ export class ToastItemComponent implements OnInit {
 页面跑起来，跑起来没有问题才能继续。
 > 这里说个**重点**: 一般模块只需要用`exports`导出组件，模块，管道等即可，但是这种独立模块需要加上`entryComponents`,不然就会报错，说你用的这个组件不是一个元素。
 
+### 消息容器
+1. 显示在屏幕之上
+```css
+:host{
+  position: fixed;
+  z-index: 999999;
+  pointer-events: auto;
+}
+```
+我们只需要给它固定定位，然后加上一定高的层级。
+2. 显示在屏幕各个位置
+```css
+:host{
+  position: fixed;
+  z-index: 999999;
+  pointer-events: auto;
+  &.left {
+    left: 12px;
+  }
+  &.top {
+    top: 12px;
+  }
+  &.right {
+    right: 12px;
+  }
+  &.bottom {
+    bottom: 12px;
+  }
+  &.center {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  &.middle{
+    top: 45%;
+  }
+}
+```
+我们只需要定义这个6个位置，就可以随意组合了，想要的效果了。如果不满意还可以自己定义。
 
+3. 每个消息都是一个消息块，依次显示出来
+```html
+<app-toast-item class="toast"></app-toast-item>
+<app-toast-item class="toast"></app-toast-item>
+<app-toast-item class="toast"></app-toast-item>
+<app-toast-item class="toast"></app-toast-item>
+<app-toast-item class="toast"></app-toast-item>
+```
+因为使用Angular-cli创建的组件，默认会给组件html加上`<p>toast-item works!</p>`
+现在页面就会显示
+```html
+<p>toast-item works!</p>
+<p>toast-item works!</p>
+<p>toast-item works!</p>
+<p>toast-item works!</p>
+<p>toast-item works!</p>
+```
+这是手工添加的，好弱鸡，要自动才行。
+```html
+<app-toast-item class="toast" *ngFor="let toast of toasts"></app-toast-item>
+```
+使用内置`*ngFor`(注意一定要有*号)，[ngFor](https://angular.cn/api/common/NgForOf)的写法可以参考这里，类似ES6的for-of写法。
+我们去组件里面定义一个数组toasts，随便添加几行数据。来完成上面的效果。
+```
+toasts:Array<number> = [1,2,3,4,5];
+```
+如果单单就显示这样太简单了，来玩个复杂的父子传递数据。
+```
+<app-toast-item class="toast" *ngFor="let toast of toasts" [toast]="toast"></app-toast-item>
+```
+怎么给组件绑定数据，[单向输入](https://angular.cn/guide/template-syntax#单向输入)，简单说[绑定属性]，(绑定事件)，[(双向绑定)]（注意写法，中括号在外，小括号在内）
+
+你肯定会直接去`toast-item.component.html`
+```html
+<p>
+   toast-item {{toast}} works!
+</p>
+```
+然后浏览器就报错了，webpack编译不会报错，因为写的没有语法错误。
+```
+Can't bind to 'toast' since it isn't a known property of 'app-toast-item'.
+1. If 'app-toast-item' is an Angular component and it has 'toast' input, then verify that it is part of this module.
+2. If 'app-toast-item' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. ("<app-toast-item class="toast" *ngFor="let toast of toasts" [ERROR ->][toast]="toast"></app-toast-item>
+```
+遇到浏览器报错不要懵逼，这错误很是很人性化提示了，比angularjs好多了，如果看不懂英文拿去谷歌翻译，可以看个大概。简单翻译一下：
+不能绑定'toast'，因为它不是'app-toast-item'的已知属性。
+1.如果'app-toast-item'是Angular组件，并且具有'toast'输入，则验证它是该模块的一部分。
+2.如果'app-toast-item'是Web组件，则将'CUSTOM_ELEMENTS_SCHEMA'添加到该组件的'@ NgModule.schemas'以抑制此消息。
+3.允许任何属性向该组件的“@ NgModule.schemas”添加“NO_ERRORS_SCHEMA”。 （“<app-toast-item class =”toast“* ngFor =”toast to toast“[错误 - >] [toast] =”toast“> </ app-toast-item>
+
+简单说'toast'不是一个标准html或者dom属性，Angular不认，除非你去注册这个属性。怎么注册：[通过输入型绑定把数据从父组件传到子组件](https://angular.cn/guide/component-interaction#通过输入型绑定把数据从父组件传到子组件。), 使用`@Input装饰器`。
+
+```
+import {Component, Input, OnInit} from '@angular/core';
+
+@Component({
+  selector: 'app-toast-item',
+  templateUrl: './toast-item.component.html',
+  styleUrls: ['./toast-item.component.css']
+})
+export class ToastItemComponent implements OnInit {
+  @Input() toast: object;
+
+  constructor() { }
+
+  ngOnInit() {
+    console.log('app-toast-item')
+  }
+}
+```
+只需要加上`@Input() toast`即可。
+
+#### @Input()几种写法
+1. 直接绑定
+```
+@Input() toast: object;
+```
+组件告诉装饰器@Input()，组件说：哥们，我爹给我一个属性，我不认识，你需要加个属性，帮忙注册一下。@Input()回答：没问题。
+
+2. 别名绑定
+```
+@Input('toast') item: object;
+```
+组件告诉装饰器@Input()，组件说：哥们，我爹给我一个属性，我不认识，你需要加个属性，帮忙注册一下。@Input()回答：没问题。组件说：哥们，这个属性名太戳了，换个高档点吧。@Input()回答：没问题。
+
+> **重点**：不过tslint好像对第二种报错，推荐使用第一种绑定；
+
+3. 高级绑定
+```
+private _value = {};
+
+  @Input()
+  set toast(value: object) {
+    this._value = value || {};
+  }
+
+  get toast(): object { return this._value; }
+```
+组件告诉装饰器@Input()，组件说：哥们，我爹给我一个属性，我不认识，你需要加个属性，帮忙注册一下。@Input()回答：没问题。组件说：哥们，这个属性传进值不知道是个什么东西，你可以帮我处理一下吗。@Input()回答：没问题。
+
+> 总结：如果没有其他需求，第一种足够完成所有需求，如果要拦截父组件中值的变化，并采取行动，请用第三种。**千万不要用第二种**
