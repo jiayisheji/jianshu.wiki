@@ -92,9 +92,29 @@ Toast是一种针对操作的轻量级反馈机制，常以一个小的弹出框
 ### 业务组件
 这是对于某一个业务的组件，重用性比较小，一般作为容器存在。也是相对比较独立，它是拼装其他组件的集合。
 
+> 这里把`Toast`定义为独立组件。为以后做自己组件库做准备，目标远大。
 
+## 组件设计
+我们前面讲过，根据最佳实践，也是Angular提供的模块化设计思路，我们分了shared（共享模块）、pages（业务模块）、core（核心模块）。
+它们对应不同的功能。我们把独立组件都放在`core`下。
 
+### 建立对应的文件
+根据上面分析，我们有一个容器包裹消息队列，一个消息块。那么就需要2个组件文件了。我们需要他们组建在一起，模块化，独立模块。还需要有单独样式，操控他们的逻辑。
 
+```
+toast
+   index.ts   // 快捷导出
+   toast.ts   // 接口
+   toast.module.ts  // 模块
+   toast.service.ts   // 服务
+   toast.component.ts  // 消息容器组件
+   toast.component.css // 消息容器组件css
+   toast.component.html // 消息容器组件html
+   toast-item   // 消息块
+      toast-item.component.ts  // 消息块组件
+      toast-item.component.css  消息块组件css
+      toast-item.component.html 消息块组件html
+```
 
 
 
