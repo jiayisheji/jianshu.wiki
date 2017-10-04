@@ -389,10 +389,11 @@ Can't bind to 'toast' since it isn't a known property of 'app-toast-item'.
 3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. ("<app-toast-item class="toast" *ngFor="let toast of toasts" [ERROR ->][toast]="toast"></app-toast-item>
 ```
 遇到浏览器报错不要懵逼，这错误很是很人性化提示了，比angularjs好多了，如果看不懂英文拿去谷歌翻译，可以看个大概。简单翻译一下：
+
 不能绑定'toast'，因为它不是'app-toast-item'的已知属性。
-1.如果'app-toast-item'是Angular组件，并且具有'toast'输入，则验证它是该模块的一部分。
-2.如果'app-toast-item'是Web组件，则将'CUSTOM_ELEMENTS_SCHEMA'添加到该组件的'@ NgModule.schemas'以抑制此消息。
-3.允许任何属性向该组件的“@ NgModule.schemas”添加“NO_ERRORS_SCHEMA”。 （“<app-toast-item class =”toast“* ngFor =”toast to toast“[错误 - >] [toast] =”toast“> </ app-toast-item>
+1. 如果'app-toast-item'是Angular组件，并且具有'toast'输入，则验证它是该模块的一部分。
+2. 如果'app-toast-item'是Web组件，则将'CUSTOM_ELEMENTS_SCHEMA'添加到该组件的'@ NgModule.schemas'以抑制此消息。
+3. 允许任何属性向该组件的“@ NgModule.schemas”添加“NO_ERRORS_SCHEMA”。 （“<app-toast-item class =”toast“* ngFor =”toast to toast“[错误 - >] [toast] =”toast“> </ app-toast-item>
 
 简单说'toast'不是一个标准html或者dom属性，Angular不认，除非你去注册这个属性。怎么注册：[通过输入型绑定把数据从父组件传到子组件](https://angular.cn/guide/component-interaction#通过输入型绑定把数据从父组件传到子组件。), 使用`@Input装饰器`。
 
