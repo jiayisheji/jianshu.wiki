@@ -25,6 +25,7 @@
 - [10 注册登陆找回密码效果图](https://github.com/jiayisheji/jianshu/wiki/10-%E6%B3%A8%E5%86%8C%E7%99%BB%E9%99%86%E6%89%BE%E5%9B%9E%E5%AF%86%E7%A0%81%E6%95%88%E6%9E%9C%E5%9B%BE)
 - [111 UI之按钮](https://github.com/jiayisheji/jianshu/wiki/111-UI%E4%B9%8B%E6%8C%89%E9%92%AE)
 - [113 使用icomoon制作IconFont](https://github.com/jiayisheji/jianshu/wiki/113-%E4%BD%BF%E7%94%A8icomoon%E5%88%B6%E4%BD%9CIconFont)
+- [14 版本升级](https://github.com/jiayisheji/jianshu/wiki/14-%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
 
 项目代码：[第一个里程碑](https://github.com/jiayisheji/jianshu/tree/sprint1)
 
