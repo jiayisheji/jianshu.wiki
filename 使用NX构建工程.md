@@ -66,10 +66,73 @@ npm init nx-workspace jianshu
 
 就等着它安装，它可能需要安装一会，看你网速，我们可以休息一下。你也可以看看NX文档，好好了解一下。
 
+然后就会出现有奖知识问答环节：
 
+1. What to create in the new workspace (Use arrow keys)：
+ - empty             [an empty workspace]
+ - web components    [a workspace with a single app built using web components]
+ - angular           [a workspace with a single Angular application]
+ - angular-nest      [a workspace with a full stack application (Angular + Nest)]  选择
+ - react             [a workspace with a single React application]
+ - react-express     [a workspace with a full stack application (React + Express)]
+ - next.js           [a workspace with a single Next.js application]
 
+2. Application name：web (这里是第一次创建angular项目的名字，)
 
+3. Default stylesheet format：
+- CSS
+- SASS(.scss)  [ http://sass-lang.com   ] 选择
+- Stylus(.styl)[ http://stylus-lang.com ]
+- LESS         [ http://lesscss.org     ]
 
+Creating a sandbox with Nx...
 
+Would you like to share anonymous usage data with the Angular Team at Google under
+Google’s Privacy Policy at https://policies.google.com/privacy? For more details and
+how to change this setting, see http://angular.io/analytics. (y/N)   问你要不要给你谷歌发送统计信息，我不允许
+
+出现这样
+
+```bash
+new jianshu --preset="angular-nest" --appName="web" --style="scss" --collection=@nrwl/workspace
+```
+
+等待它安装依赖
+
+安装完成：
+
+1. Directory is already under version control. Skipping initialization of git.
+
+会检查你的项目是否有git，如果有就会跳过，没有就会帮你`git init`
+
+2.  Because you selected an Angular-specific preset, we generated an Nx workspace powered by the Angular CLI.
+
+Run 'create-nx-workspace --help' to see how to select a different CLI.
+
+这里没有全局安装Angular CLI，后面只能靠nx的命令行
+
+3.  Nx CLI is not installed globally.
+
+This means that you might have to use "yarn nx" or "npm nx" to execute commands in the workspace. Run "yarn global add @nrwl/cli" or "npm install -g @nrwl/cli" to be able to execute command directly.
+
+我们不能直接使用`npm nx`，可以在`npm scripts`包一层，`npm run nx`，这个命令已经帮我们弄好了。
+
+4. First time using Nx? Check out this interactive Nx tutorial.
+
+https://nx.dev/angular/tutorial/01-create-application
+
+提醒我们多看文档多看文档多看文档，重要事情说三遍。
+
+现在构建的工程Angular版本是8.2.0，Nest版本是6.8.3。
+
+NX里面有更多的工具选择，特别在测试套件里面，单元测试使用`Jest`，e2e测试使用`Cypress`。
+
+使用`prettier`美化代码
+
+还有一个比较重要是事实`tslint`要挂了，已经进入倒计时了，`angular9`目前还没有迁移打算，NX已经准备迁移`eslint`。
+
+全部安装完成，我发现多了一个`jianshu`文件夹，这是因为我在`jianshu`这个git里面创建的nx工作区，把里面代码拷贝出来，删除jianshu文件夹即可。
+
+初始化工作基本告一段落，接下来就是工程化必备准备。（ps：团队项目必备）
 
 
