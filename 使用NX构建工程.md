@@ -376,3 +376,4 @@ npm run start web  // 启动web
 
 到这里就结束，接下来就完成以前工作。敬请期待吧。。。
 
+> 如果你看到这个文章，用的`vscode 1.40`以上版本，会发现`Angular 8 Snippets - TypeScript, Html, Angular Material, ngRx, RxJS & Flex Layout v8.0.10`这个插件失效，**解决方案**：windows用户找到这个地址`C:\Users\<YOUR USERNAME>\.vscode\extensions\mikael.angular-beastcode-8.0.10\snippets `，[替换](https://github.com/pawelzwronek/VSCode-Angular-TypeScript-Snippets/tree/3dc2c349d776322de7712b8835a1f2b1694a866f/snippets)这里4个文件，有人已经发起了[pr](https://github.com/BeastCode/VSCode-Angular-TypeScript-Snippets/pull/119)，作者正在外面旅游。
